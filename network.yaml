@@ -1,0 +1,29 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: quarantine-controlled
+  namespace: demo-app-altoroj
+spec:
+  podSelector:
+    matchLabels:
+      quarantine: "true"
+  policyTypes:
+    - Ingress
+    - Egress
+  # ไม่ใส่ ingress rules = บล็อกทราฟฟิกขาเข้าทั้งหมด
+  egress:
+    # อนุญาตเฉพาะ DNS (UDP/TCP 53) ไปยัง kube-dns / CoreDNS ใน kube-system
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+---
