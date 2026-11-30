@@ -28,8 +28,6 @@ spec:
   - match:
     - uri:
         prefix: /
-    rewrite:
-      uri: /altoroj/
     route:
     - destination:
         host: demo-app-altoroj-service
