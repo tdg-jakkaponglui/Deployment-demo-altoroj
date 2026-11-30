@@ -16,8 +16,8 @@ spec:
         app.kubernetes.io/name: demo-app-altoroj
     spec:
       containers:
-      - image: bkimminich/juice-shop:latest
+      - image: jasonhubs/altoroj:3.1.1
         imagePullPolicy: Always
         name: demo-app-altoroj
         ports:
-        - containerPort: 3000
+        - containerPort: 8130
